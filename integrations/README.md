@@ -6,7 +6,8 @@ These independent, locally runnable adapters use the unchanged OCS 1.0 specifica
 - [GitHub Actions](github-actions/published-release.yml): a workflow template for real published release events and a [reusable local generation action](../generate/action.yml). Supply an explicit previous release ref and actual release data.
 - [semantic-release](semantic-release/): local success-hook capture, then convert using actual publication date.
 - [Release Please](release-please/): post-release workflow step based on actual release outputs.
-- [Changesets](changesets/): select exactly one published package and supply package-specific curated changes.
+- [Changesets](changesets/): select one published package; native release-plan exporter (development preview) or reviewed commits.
+- [Changie](changie/): development preview for explicit publisher-selected YAML fragments.
 - [Standard Version](standard-version/): post-publish adapter after a verified downstream publication.
 - [SchemaStore registration](schemastore/): catalog-entry proposal and tests; [PR #7170](https://github.com/SchemaStore/schemastore/pull/7170) is awaiting acceptance.
 - [VS Code opt-in](vscode/): direct editor support while the SchemaStore submission awaits acceptance.
