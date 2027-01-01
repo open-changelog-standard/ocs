@@ -5,3 +5,5 @@ recursive-include integrations *.md *.json *.yml *.cjs
 recursive-include starter *.yml
 recursive-include tests *.py *.cjs
 global-exclude __pycache__ *.pyc
+
+recursive-include npm/release-tools *.cjs *.json *.md LICENSE

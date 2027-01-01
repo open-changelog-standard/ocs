@@ -13,9 +13,11 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.13'
-      - run: python -m pip install -r requirements.txt
+      - run: python -m pip install -r requirements.txt 'PyYAML>=6.0.2,<7'
       - run: python -m unittest discover -s tests -v
       - run: node tests/test_semantic_release.cjs
+      - run: node tests/test_changesets_native.cjs
+      - run: cmp v1.json npm/release-tools/v1.json
       - run: python ocs/validate_ocs.py changelog.json CHANGELOG.md CHANGELOG.txt examples/*/changelog.json examples/*/CHANGELOG.md examples/*/CHANGELOG.txt
       - run: cmp v1.json ocs/v1.json
       - run: python -m pip wheel --no-deps --wheel-dir dist .

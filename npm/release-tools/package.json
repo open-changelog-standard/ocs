@@ -1,0 +1,11 @@
+{
+  "name": "@open-changelog-standard/release-tools",
+  "version": "0.1.0",
+  "description": "Offline OCS 1.0 exporter for published Changesets packages",
+  "license": "CC0-1.0",
+  "main": "index.cjs",
+  "bin": {"ocs-changesets": "bin.cjs"},
+  "engines": {"node": ">=20"},
+  "files": ["index.cjs", "bin.cjs", "v1.json", "LICENSE", "README.md"],
+  "repository": {"type": "git", "url": "https://github.com/open-changelog-standard/ocs.git", "directory": "npm/release-tools"}
+}

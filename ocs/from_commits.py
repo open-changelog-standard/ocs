@@ -180,6 +180,14 @@ def make_bundle(messages, product, ecosystem, version, date, schema, allow_unmap
             fail(f"Commit {i}: {error}")
         changes.append(change)
         warnings += [f"Commit {i}: {note}" for note in notes]
+    return make_typed_bundle(changes, product, ecosystem, version, date, schema, warnings, history, release_url)
+
+
+def make_typed_bundle(changes, product, ecosystem, version, date, schema, warnings=None, history=None, release_url=None):
+    """Render, validate and preserve a reviewed set of publisher-declared typed changes."""
+    warnings = list(warnings or [])
+    if not isinstance(changes,list) or not 1<=len(changes)<=MAX_COMMITS:
+        fail("Use 1 to 250 typed changes per release.")
     release={"version":version,"date":date,"changes":changes}
     if release_url: release["url"]=release_url
     doc={"spec_version":"1.0","product":product,"ecosystem":ecosystem,"releases":[release]}
@@ -202,7 +210,7 @@ def make_bundle(messages, product, ecosystem, version, date, schema, allow_unmap
             fail("Output exceeds 512 KiB. Archive old releases explicitly.")
         func(content,schema)
     review=("Review required before publication.\n"
-            "Commit text may contain internal details, incomplete English descriptions or misleading categories.\n"
+            "Source text may contain internal details, incomplete English descriptions or misleading categories.\n"
             "Confirm actual publication date/version and semantic/compatibility/security claims.\n"
             "JSON retains structured advisory metadata; the human profiles retain descriptions only.\n")
     if warnings: review+="\n"+ "\n".join(warnings)+"\n"
